@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="hi" translate="no" class="notranslate">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>पद्म पर्व | भव्य गौरव समारोह एवं अमृत व्याख्यान 'शिवप्रेरणा'</title>
+
+    <meta name="description" content="पद्म पर्व - सौ. पद्मा तापड़िया के १०१ दुर्गों की ऐतिहासिक यात्रा का भव्य गौरव समारोह एवं पूज्य स्वामी श्री गोविन्द देव गिरिजी महाराज का अमृत व्याख्यान 'शिवप्रेरणा'.">
+    <meta name="theme-color" content="#FBF6EC">
+    <meta name="color-scheme" content="only light">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="पद्म पर्व — भव्य गौरव समारोह एवं अमृत व्याख्यान 'शिवप्रेरणा'">
+    <meta property="og:description" content="सौ. पद्मा तापड़िया की १०१ दुर्गों की ऐतिहासिक यात्रा का गौरव समारोह। सोमवार, ७ दिसंबर २०२६, छत्रपती संभाजीनगर।">
+    <meta property="og:image" content="assets/shivaji-padma-journey.jpg">
+
+    <!-- Google Fonts: Devanagari + Royal Latin -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Marcellus&family=Noto+Serif+Devanagari:wght@400;500;600;700;800&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=Yatra+One&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="preload">
+
+    <!-- Background Canvas: Floating Golden Dust -->
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+    <!-- Floating Petals Layer (JS populated) -->
+    <div id="petalLayer" class="petal-layer" aria-hidden="true"></div>
+
+    <!-- Scroll progress bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Fixed Decorative Gold Corner Frames -->
+    <div class="corner-frame cf-tl" aria-hidden="true"></div>
+    <div class="corner-frame cf-tr" aria-hidden="true"></div>
+    <div class="corner-frame cf-bl" aria-hidden="true"></div>
+    <div class="corner-frame cf-br" aria-hidden="true"></div>
+
+    <!-- ===================================================================
+         STAGE 1 — OPENER (Tap to Reveal)
+    ==================================================================== -->
+    <section id="opener" class="opener">
+        <div class="opener-inner">
+            <div class="opener-card" id="openerCard" role="button" tabindex="0" aria-label="निमंत्रण खोलने के लिए स्पर्श करें">
+                <img src="assets/book-cover.jpg" alt="पद्म पर्व — श्रद्धा • साहस • सेवा" class="opener-cover-img">
+                <div class="opener-shine" aria-hidden="true"></div>
+            </div>
+            <p class="opener-hint">॥ श्री गणेशाय नमः ॥</p>
+            <button class="opener-reveal-btn" id="openerRevealBtn" type="button">
+                <span class="reveal-text">स्पर्श करें</span>
+                <span class="reveal-sub">Tap to Reveal</span>
+            </button>
+        </div>
+        <!-- Golden light burst on reveal -->
+        <div class="burst" id="burst" aria-hidden="true"></div>
+    </section>
+
+    <!-- Intro Video Overlay (plays after reveal, skippable) -->
+    <div id="videoOverlay" class="video-overlay hidden" aria-hidden="true">
+        <video id="introVideo" playsinline preload="auto" muted>
+            <source src="assets/intro-video.mp4" type="video/mp4">
+            <source src="WhatsApp Video 2026-11-09 at 1.09.36 PM.mp4" type="video/mp4">
+        </video>
+        <button id="skipVideoBtn" class="skip-video-btn" type="button">वीडियो छोड़ें ❯</button>
+    </div>
+
+    <!-- ===================================================================
+         MAIN SCROLL CONTENT
+    ==================================================================== -->
+    <main id="main" class="main-scroll" aria-hidden="true">
+
+        <!-- ---------- SECTION: HERO INVITATION ---------- -->
+        <section class="section hero-section">
+            <div class="card invite-card reveal">
+                <div class="deity-mark">卐</div>
+                <h1 class="sacred-invocation">श्री गणेशाय नमः</h1>
+
+                <div class="brand-logo reveal zoom">
+                    <img src="assets/padma-parva-logo.png" alt="पद्म पर्व — श्रद्धा • साहस • सेवा" class="logo-img">
+                </div>
+
+                <p class="invite-lead">श्रद्धा, स्नेह और गर्व के साथ — हम आपको एक अविस्मरणीय गौरव पर्व में सम्मिलित होने हेतु सादर आमंत्रित करते हैं।</p>
+
+                <div class="rule-ornament" aria-hidden="true">
+                    <span class="rule-line"></span>
+                    <span class="rule-sun">☀</span>
+                    <span class="rule-line"></span>
+                </div>
+
+                <p class="honoree-intro">जिनकी अदम्य साहसगाथा का हम अभिनंदन करते हैं —</p>
+                <h3 class="honoree-name">सौ. पद्मा तापड़िया</h3>
+                <p class="honoree-feat">१०१ दुर्ग &nbsp;•&nbsp; आयु ७० &nbsp;•&nbsp; एक अद्भुत संकल्प</p>
+            </div>
+
+            <div class="scroll-cue reveal">
+                <span class="scroll-cue-text">गौरव गाथा पढ़ें</span>
+                <span class="scroll-cue-arrow">⌄</span>
+            </div>
+        </section>
+
+        <!-- ---------- SECTION: THE JOURNEY (101 FORTS) ---------- -->
+        <section class="section journey-section">
+            <p class="eyebrow reveal">गौरव गाथा</p>
+            <h2 class="section-title reveal">दुर्ग १०१</h2>
+
+            <!-- Featured photo: the inspiration (Shivaji) and the achiever (Padma) -->
+            <figure class="journey-photo featured reveal from-left">
+                <img src="assets/shivaji-padma-journey.jpg" alt="छत्रपति शिवाजी महाराज की प्रेरणा और सौ. पद्मा तापड़िया का संकल्प" id="fortsBanner">
+                <figcaption>
+                    <span class="cap-line"><span class="cap-strong">प्रेरणा</span> — छत्रपति शिवाजी महाराज</span>
+                    <span class="cap-line"><span class="cap-strong">संकल्प</span> — सौ. पद्मा तापड़िया</span>
+                </figcaption>
+            </figure>
+
+            <div class="card narrative-card reveal">
+                <div class="badge-flame">🚩</div>
+                <p class="narrative-text">छत्रपति शिवाजी महाराज ने जिन दुर्गों से हिन्दवी स्वराज्य की नींव रखी, उन्हीं दुर्गों से प्रेरणा लेकर सौ. पद्मा तापड़िया ने जीवन के सत्तरवें वर्ष में एक ऐतिहासिक संकल्प लिया — और एक-एक कर पूरे <strong>१०१ दुर्ग</strong> सर किए।</p>
+            </div>
+        </section>
+
+        <!-- ---------- SECTION: COUNTDOWN ---------- -->
+        <section class="section countdown-section">
+            <div class="card countdown-card reveal">
+                <p class="countdown-kicker">इस गौरवमयी दिवस की ओर</p>
+                <h2 class="countdown-title">शुभ मुहूर्त</h2>
+                <p class="countdown-date">सोमवार &nbsp;·&nbsp; ०७ दिसंबर &nbsp;·&nbsp; २०२६</p>
+
+                <div class="countdown-grid" id="countdown">
+                    <div class="count-block"><span class="count-num" id="cdDays">००</span><span class="count-label">दिन</span></div>
+                    <div class="count-block"><span class="count-num" id="cdHours">००</span><span class="count-label">घंटे</span></div>
+                    <div class="count-block"><span class="count-num" id="cdMins">००</span><span class="count-label">मिनट</span></div>
+                    <div class="count-block"><span class="count-num" id="cdSecs">००</span><span class="count-label">सेकंड</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------- SECTION: SHIVAPRERANA (DISCOURSE) ---------- -->
+        <section class="section discourse-section">
+            <p class="eyebrow reveal">अमृत व्याख्यान</p>
+            <h2 class="section-title reveal">शिवप्रेरणा</h2>
+
+            <div class="card discourse-card reveal zoom">
+                <div class="swami-frame">
+                    <img src="assets/swamiji-portrait.jpg" alt="पूज्य स्वामी श्री गोविन्द देव गिरिजी महाराज" class="swami-img">
+                </div>
+                <p class="discourse-lead">इसी गौरव पर्व की संध्या पर</p>
+                <p class="swami-pre">पूज्य स्वामी</p>
+                <h3 class="swami-name">श्री गोविन्द देव गिरिजी महाराज</h3>
+                <p class="swami-post">अपने मुखारविंद से प्रस्तुत करेंगे —</p>
+
+                <div class="rule-ornament small" aria-hidden="true">
+                    <span class="rule-line"></span>
+                    <span class="rule-sun">🪔</span>
+                    <span class="rule-line"></span>
+                </div>
+
+                <p class="discourse-sub-strong">॥ शिवप्रेरणा ॥</p>
+                <p class="discourse-sub">युगपुरुष छत्रपति शिवाजी महाराज के व्यक्तित्व के कुछ अनछुए पहलुओं को उजागर करता एक प्रेरक प्रवचन।</p>
+            </div>
+        </section>
+
+        <!-- ---------- SECTION: EVENT DETAILS + VENUE ---------- -->
+        <section class="section details-section">
+            <p class="eyebrow reveal">सादर आमंत्रण</p>
+            <h2 class="section-title reveal">आयोजन एवं स्नेह निमंत्रण</h2>
+
+            <!-- ROYAL UNROLLING SCROLL (आज्ञापत्र) — auto-unrolls as it scrolls into view -->
+            <div class="royal-scroll reveal" id="royalScroll" role="button" tabindex="0" aria-expanded="false" aria-label="कार्यक्रम देखने हेतु स्पर्श करें">
+                <div class="scroll-rod rod-top" aria-hidden="true"></div>
+
+                <div class="scroll-paper">
+                    <!-- Closed teaser: date + wax seal -->
+                    <div class="scroll-teaser">
+                        <p class="teaser-head">॥ कार्यक्रम पत्रिका ॥</p>
+                        <p class="teaser-date">सोमवार, ७ दिसंबर २०२६</p>
+                        <div class="wax-seal" aria-hidden="true">
+                            <span class="seal-icon">卐</span>
+                            <span class="seal-tap">स्पर्श करें</span>
+                        </div>
+                    </div>
+
+                    <!-- Opened: full schedule -->
+                    <div class="scroll-inner">
+                        <div class="scroll-crest">॥ पद्म पर्व ॥</div>
+                        <p class="scroll-date-line">सोमवार, ७ दिसंबर २०२६</p>
+                        <div class="rule-ornament small" aria-hidden="true">
+                            <span class="rule-line"></span><span class="rule-sun">☀</span><span class="rule-line"></span>
+                        </div>
+
+                        <!-- Evening -->
+                        <div class="prog-block">
+                            <h4 class="prog-title">🌆 सायंकालीन कार्यक्रम</h4>
+                            <ul class="prog-list">
+                                <li class="prog-item"><span class="prog-name">रक्तदान शिविर</span><span class="prog-time">दोपहर ३ बजे से</span></li>
+                                <li class="prog-item"><span class="prog-name">शिवप्रेरणा<small class="prog-note">पूज्य स्वामी श्री गोविन्द देव गिरिजी महाराज का प्रवचन</small></span><span class="prog-time">शाम ५.३० बजे</span></li>
+                                <li class="prog-item"><span class="prog-name">स्नेहभोज</span><span class="prog-time">शाम ८.१५ बजे</span></li>
+                            </ul>
+                            <a class="venue-pill" href="https://maps.google.com/?q=Tapadiya+Kasliwal+Ground+Adalat+Road+Chhatrapati+Sambhajinagar" target="_blank" rel="noopener">📍 तापड़िया – कासलीवाल ग्राउंड, अदालत रोड</a>
+                        </div>
+
+                        <div class="dress-code">
+                            <span class="dress-label">ड्रेस कोड</span>
+                            <span class="dress-value">पेशवाई / पैठणी</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scroll-rod rod-bottom" aria-hidden="true"></div>
+            </div>
+
+            <div class="quote-card reveal">
+                <div class="quote-heart" aria-hidden="true">❖</div>
+                <p class="quote-text">आयु केवल एक संख्या है, साहस ही असली शक्ति — सौ. पद्मा तापड़िया इसका जीवंत प्रमाण हैं।</p>
+            </div>
+        </section>
+
+        <!-- ---------- FOOTER ---------- -->
+        <footer class="site-footer">
+            <div class="footer-inner reveal">
+                <p class="footer-blessing">आपकी गरिमामयी उपस्थिति ही हमारा अहोभाग्य है।</p>
+                <p class="footer-blessing soft">सस्नेह आमंत्रण के साथ, हम आपका हार्दिक स्वागत करते हैं।</p>
+
+                <div class="footer-rule" aria-hidden="true">
+                    <span class="rule-line"></span>
+                    <span class="rule-diamond">❖</span>
+                    <span class="rule-line"></span>
+                </div>
+
+                <p class="footer-regards">सस्नेह निमंत्रक</p>
+                <h3 class="footer-host">जुगलकिशोर तापड़िया</h3>
+                <h4 class="footer-host-sub">अभिषेक तापड़िया</h4>
+                <p class="footer-joiner">एवं</p>
+                <h4 class="footer-host-sub">समस्त तापड़िया परिवार</h4>
+
+                <p class="footer-city">🏰 &nbsp; छत्रपती संभाजीनगर</p>
+
+                <p class="footer-mangalam">॥ शुभं भवतु ॥</p>
+
+                <button class="replay-btn" id="replayBtn" type="button">↺ पुनः प्रारंभ करें</button>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Background Music -->
+    <audio id="bgAudio" src="assets/padma-parva-music.mp3" loop preload="auto"></audio>
+
+    <!-- Fixed Audio Toggle -->
+    <button id="audioToggle" class="audio-toggle" type="button" aria-label="संगीत चालू/बंद करें" title="संगीत">
+        <svg class="icon-on" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+        <svg class="icon-off hidden" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm18.3-.3-1.4-1.4L17 10.2 14.1 7.3l-1.4 1.4L15.6 12l-2.9 2.9 1.4 1.4L17 13.8l2.9 2.9 1.4-1.4L18.4 12l2.9-3.3z"/></svg>
+    </button>
+
+    <!-- Image Zoom Modal -->
+    <div id="imageModal" class="image-modal hidden" aria-hidden="true">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-content">
+            <button id="closeModalBtn" class="close-modal-btn" type="button" aria-label="बंद करें">✕</button>
+            <img src="assets/shivaji-padma-journey.jpg" alt="छत्रपति शिवाजी महाराज एवं सौ. पद्मा तापड़िया" class="modal-img">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
